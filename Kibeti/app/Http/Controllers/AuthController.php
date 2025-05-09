@@ -145,11 +145,12 @@ class AuthController extends Controller
     public function generateReferralCode(Request $request)
     {
         try {
-     //       $user = JWTAuth::parseToken()->authenticate();
+            //$user = JWTAuth::parseToken()->authenticate();
+            $user = User::where('email', $request->email)->first();
 
             if (!$user->referral_code) {
                 do {
-                    $code = strtoupper(bin2hex(random_bytes(4)));
+                    $code = strtoupper(bin2hex(random_bytes(10)));
                 } while (User::where('referral_code', $code)->exists());
 
                 $user->referral_code = $code;
