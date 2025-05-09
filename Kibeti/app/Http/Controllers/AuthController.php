@@ -142,15 +142,14 @@ class AuthController extends Controller
      *     @OA\Response(response=401, description="Unauthorized")
      * )
      */
-    public function generateReferralCode(Request $request)
+    /*public function generateReferralCode(Request $request)
     {
         try {
-            //$user = JWTAuth::parseToken()->authenticate();
-            $user = User::where('email', $request->email)->first();
+            $user = JWTAuth::parseToken()->authenticate();
 
             if (!$user->referral_code) {
                 do {
-                    $code = strtoupper(bin2hex(random_bytes(10)));
+                    $code = strtoupper(bin2hex(random_bytes(4)));
                 } while (User::where('referral_code', $code)->exists());
 
                 $user->referral_code = $code;
@@ -163,6 +162,29 @@ class AuthController extends Controller
         } catch (JWTException $e) {
             return response()->json(['error' => 'Unauthorized'], 401);
         }
+    } */
+
+    public function generateReferralCode(Request $request)
+    {
+        // For testing: Use a specific user (e.g., by email) instead of JWT authentication
+        $user = User::where('email', 'jane@example.com')->first(); // Replace with a test user's email
+
+        if (!$user) {
+            return response()->json(['error' => 'Test user not found'], 404);
+        }
+
+        if (!$user->referral_code) {
+            do {
+                $code = strtoupper(bin2hex(random_bytes(5)));
+            } while (User::where('referral_code', $code)->exists());
+
+            $user->referral_code = $code;
+            $user->save();
+        }
+
+        return response()->json([
+            'referral_code' => $user->referral_code
+        ]);
     }
 
     /**
