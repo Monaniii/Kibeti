@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    android:gravity="center">
+
+    <!-- Close ("X") Button -->
+    <ImageView
+        android:id="@+id/closeButton"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="16dp"
+        android:src="@drawable/baseline_close_24"
+    android:contentDescription="Close"
+    android:background="?attr/selectableItemBackgroundBorderless"
+    android:padding="6dp"
+    android:clickable="true"
+    android:focusable="true" />
+
+    <!-- Main content -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:layout_gravity="center"
+        android:gravity="center_vertical">
+
+        <!-- Long EditText -->
+        <EditText
+            android:id="@+id/codeEditText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="Enter your text"
+            android:drawableEnd="@drawable/baseline_content_copy_24"
+            android:padding="12dp"
+            android:background="@drawable/editext_background"
+            android:textColor="#000000"
+            android:textSize="16sp" />
+
+        <!-- Short Button -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/shareButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Share"
+            android:layout_marginStart="8dp"
+            android:backgroundTint="#4CAF50"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp" />
+    </LinearLayout>
+</FrameLayout>
