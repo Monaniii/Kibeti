@@ -12,12 +12,12 @@ use Illuminate\Support\Facades\Route;
 Route::post('/signup', [AuthController::class, 'signup']);
 Route::post('/login', [AuthController::class, 'login']);
 
-// Protected routes (require JWT authentication)
+// Protected routes 
 Route::middleware('auth:api')->group(function () {
     Route::post('/generate-referral-code', [AuthController::class, 'generateReferralCode']);
     Route::get('/my-referral-code', [AuthController::class, 'getReferralCode']);
-    Route::get('/referrals', [ReferralController::class, 'index']);
+    Route::get('/referrals', [ReferralController::class, 'referrals']);
     Route::post('/purchase', [PurchaseController::class, 'purchase']);
     Route::get('/report/earnings', [ReportController::class, 'generateEarningsReport']);
-    Route::get('/wallet', [WalletController::class, 'index']);
+    Route::get('/wallet', [WalletController::class, 'wallet']);
 });
