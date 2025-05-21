@@ -43,15 +43,17 @@ class ReportController extends Controller
      *                         @OA\Property(property="percentage", type="number", format="float", example=0.10),
      *                         @OA\Property(
      *                             property="earnings",
-     *                             type="array",
-     *                             @OA\Items(type="number", format="float", example=30.00)
+     *                             type="number",
+     *                             format="float",
+     *                             example=30.00
      *                         )
      *                     )
      *                 ),
      *                 @OA\Property(
      *                     property="total_earnings",
-     *                     type="array",
-     *                     @OA\Items(type="number", format="float", example=51.00)
+     *                     type="number",
+     *                     format="float",
+     *                     example=51.00
      *                 )
      *             )
      *         )
@@ -81,7 +83,7 @@ class ReportController extends Controller
 
             $report = [
                 'levels' => [],
-                'total_earnings' => array_fill(1, 1, 0.00)
+                'total_earnings' => 0.00
             ];
 
             for ($level = 1; $level <= 3; $level++) {
@@ -92,10 +94,10 @@ class ReportController extends Controller
                 $report['levels'][] = [
                     'level' => $level,
                     'percentage' => $commissionRates[$level],
-                    'earnings' => array_fill(1, 1, $earnings) 
+                    'earnings' => $earnings
                 ];
 
-                
+                $report['total_earnings'] += $earnings;
             }
 
             return response()->json(['report' => $report]);
