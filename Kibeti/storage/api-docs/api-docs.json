@@ -358,6 +358,88 @@
                 ]
             }
         },
+        "/report/earnings": {
+            "get": {
+                "tags": [
+                    "Report"
+                ],
+                "summary": "Generate user's earnings report by referral levels",
+                "operationId": "b2c480ec33c9a1b3b33dae89f160fbc2",
+                "responses": {
+                    "200": {
+                        "description": "Earnings report generated successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "report": {
+                                            "properties": {
+                                                "levels": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "properties": {
+                                                            "level": {
+                                                                "type": "integer",
+                                                                "example": 1
+                                                            },
+                                                            "percentage": {
+                                                                "type": "number",
+                                                                "format": "float",
+                                                                "example": 0.1
+                                                            },
+                                                            "earnings": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "number",
+                                                                    "format": "float",
+                                                                    "example": 30
+                                                                }
+                                                            }
+                                                        },
+                                                        "type": "object"
+                                                    }
+                                                },
+                                                "total_earnings": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "number",
+                                                        "format": "float",
+                                                        "example": 51
+                                                    }
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Unauthorized"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/wallet": {
             "get": {
                 "tags": [
@@ -442,6 +524,10 @@
         {
             "name": "Referral",
             "description": "Operations related to user referrals"
+        },
+        {
+            "name": "Report",
+            "description": "Operations related to generating user reports"
         },
         {
             "name": "Wallet",
