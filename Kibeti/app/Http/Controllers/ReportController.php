@@ -81,10 +81,9 @@ class ReportController extends Controller
 
             $report = [
                 'levels' => [],
-                'total_earnings' => array_fill(1, 10, 0.00)
+                'total_earnings' => array_fill(1, 1, 0.00)
             ];
 
-            // Calculate earnings for each level up to 10 (including infinity)
             for ($level = 1; $level <= 3; $level++) {
                 $earnings = $user->commissions()
                     ->where('level', $level)
@@ -93,12 +92,10 @@ class ReportController extends Controller
                 $report['levels'][] = [
                     'level' => $level,
                     'percentage' => $commissionRates[$level],
-                    'earnings' => array_fill(1, 10, $earnings / 10) // Distribute evenly across 1-10
+                    'earnings' => array_fill(1, 1, $earnings) 
                 ];
 
-                for ($i = 1; $i <= 10; $i++) {
-                    $report['total_earnings'][$i] += $earnings / 10;
-                }
+                
             }
 
             return response()->json(['report' => $report]);
